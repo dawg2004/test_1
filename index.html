@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power AI - Hero Preview</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
+<style>
+  :root {
+    --background: 260 87% 3%;
+    --foreground: 40 6% 95%;
+    --hero-sub: 40 6% 82%;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "Geist Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  .page-wrapper { position: relative; min-height: 100vh; overflow: hidden; }
+  .bg-video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+  .content { position: relative; z-index: 10; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    overflow: visible;
+  }
+
+  /* Navbar */
+  .navbar {
+    width: 100%;
+    padding: 20px 32px;
+    display: flex; flex-direction: row;
+    align-items: center; justify-content: space-between;
+  }
+  .navbar .logo { height: 32px; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+  .nav-items { display: flex; align-items: center; gap: 32px; }
+  .nav-items button {
+    display: flex; align-items: center; gap: 4px;
+    background: none; border: none; cursor: pointer;
+    font: inherit; font-size: 15px;
+    color: hsl(var(--foreground) / 0.9);
+    transition: color 0.2s ease;
+  }
+  .nav-items button:hover { color: hsl(var(--foreground)); }
+  .chevron { width: 14px; height: 14px; }
+  .btn {
+    font: inherit; cursor: pointer;
+    color: hsl(var(--foreground));
+    transition: background 0.2s ease;
+  }
+  .btn:hover { background: rgba(255, 255, 255, 0.06); }
+  .btn-signup { border-radius: 9999px; padding: 8px 16px; font-size: 14px; }
+  .divider {
+    margin-top: 3px;
+    height: 1px; width: 100%;
+    background: linear-gradient(to right, transparent, hsl(var(--foreground) / 0.2), transparent);
+  }
+
+  /* Hero content */
+  .hero-body {
+    position: relative;
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .blur-shape {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 984px; height: 527px;
+    opacity: 0.9;
+    background: #030712; /* gray-950 */
+    filter: blur(82px);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+  }
+  h1 {
+    font-family: "General Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 220px;
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.024em;
+  }
+  h1 .plain { color: hsl(var(--foreground)); }
+  h1 .grad {
+    background-image: linear-gradient(to left, #6366f1, #a855f7, #fcd34d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    color: hsl(var(--hero-sub));
+    font-size: 18px;
+    line-height: 32px;
+    max-width: 28rem;
+    margin-top: 9px;
+    opacity: 0.8;
+  }
+  .btn-cta { padding: 24px 29px; margin-top: 25px; border-radius: 9999px; font-size: 15px; }
+
+  /* Marquee */
+  .marquee-section { padding-bottom: 40px; }
+  .marquee-container {
+    max-width: 64rem;
+    margin: 0 auto;
+    display: flex; align-items: center;
+    gap: 48px;
+    padding: 0 32px;
+  }
+  .marquee-label {
+    flex-shrink: 0;
+    color: hsl(var(--foreground) / 0.5);
+    font-size: 14px; line-height: 24px;
+  }
+  .marquee-viewport { flex: 1; overflow: hidden; position: relative; }
+  .marquee-track {
+    display: flex; width: max-content;
+    gap: 64px;
+    animation: marquee 20s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0%); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-icon {
+    width: 24px; height: 24px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: hsl(var(--foreground));
+  }
+  .brand-name { font-size: 16px; font-weight: 600; color: hsl(var(--foreground)); white-space: nowrap; }
+
+  /* Liquid glass */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.45) 0%,
+      rgba(255,255,255,0.15) 20%,
+      rgba(255,255,255,0) 40%,
+      rgba(255,255,255,0) 60%,
+      rgba(255,255,255,0.15) 80%,
+      rgba(255,255,255,0.45) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  @media (max-width: 1100px) { h1 { font-size: 120px; } .blur-shape { width: 90vw; } }
+  @media (max-width: 640px) { h1 { font-size: 72px; } .nav-items { display: none; } }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+  <video id="bgVideo" class="bg-video" muted playsinline preload="auto"
+    src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_065045_c44942da-53c6-4804-b734-f9e07fc22e08.mp4"></video>
+
+  <div class="content">
+    <section class="hero">
+      <header>
+        <nav class="navbar">
+          <div class="logo">
+            <div class="logo-mark liquid-glass">P</div>
+            <span>PowerAI</span>
+          </div>
+          <div class="nav-items">
+            <button>Features
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <button>Solutions</button>
+            <button>Plans</button>
+            <button>Learning
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <button class="btn btn-signup liquid-glass">Sign Up</button>
+        </nav>
+        <div class="divider"></div>
+      </header>
+
+      <div class="hero-body">
+        <div class="blur-shape" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <h1><span class="plain">Power </span><span class="grad">AI</span></h1>
+          <p class="subtitle">The most powerful AI ever deployed<br>in talent acquisition</p>
+          <button class="btn btn-cta liquid-glass">Schedule a Consult</button>
+        </div>
+      </div>
+
+      <div class="marquee-section">
+        <div class="marquee-container">
+          <p class="marquee-label">Relied on by brands<br>across the globe</p>
+          <div class="marquee-viewport">
+            <div class="marquee-track" id="marqueeTrack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Marquee brands, duplicated for a seamless loop
+  var brands = ["Vortex", "Nimbus", "Prysma", "Cirrus", "Kynder", "Halcyn"];
+  var track = document.getElementById("marqueeTrack");
+  var all = brands.concat(brands);
+  for (var i = 0; i < all.length; i++) {
+    var item = document.createElement("div");
+    item.className = "brand";
+    var icon = document.createElement("div");
+    icon.className = "brand-icon liquid-glass";
+    icon.textContent = all[i].charAt(0);
+    var name = document.createElement("span");
+    name.className = "brand-name";
+    name.textContent = all[i];
+    item.appendChild(icon);
+    item.appendChild(name);
+    track.appendChild(item);
+  }
+
+  // Video fade loop: 0.5s fade-in at start, 0.5s fade-out at end
+  var video = document.getElementById("bgVideo");
+  var FADE = 0.5;
+  var rafId = 0;
+
+  function tick() {
+    var d = video.duration;
+    if (isFinite(d) && d > 0) {
+      var t = video.currentTime;
+      var fadeIn = Math.min(t / FADE, 1);
+      var fadeOut = Math.min(Math.max((d - t) / FADE, 0), 1);
+      video.style.opacity = String(Math.min(fadeIn, fadeOut));
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  video.addEventListener("ended", function () {
+    video.style.opacity = "0";
+    setTimeout(function () {
+      video.currentTime = 0;
+      var p = video.play();
+      if (p && p.catch) { p.catch(function () {}); }
+    }, 100);
+  });
+
+  var playPromise = video.play();
+  if (playPromise && playPromise.catch) {
+    playPromise.catch(function () {
+      // Autoplay blocked: retry on first user interaction
+      document.addEventListener("click", function retry() {
+        video.play();
+        document.removeEventListener("click", retry);
+      });
+    });
+  }
+  rafId = requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
